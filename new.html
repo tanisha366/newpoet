@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tanisha Bhardwaj — Portfolio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f7f7fb; 
+      --card: #fff; 
+      --text: #0f1724; 
+      --muted: #6b7280; 
+      --accent: #7c3aed;
+      --accent-light: #8b5cf6;
+      --accent-dark: #6d28d9;
+      --glass: rgba(255, 255, 255, 0.7);
+      --gradient: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    .dark { 
+      --bg: #0b1220; 
+      --card: #0f172a; 
+      --text: #e6eef8; 
+      --muted: #94a3b8; 
+      --accent: #8b5cf6;
+      --accent-light: #a78bfa;
+      --accent-dark: #7c3aed;
+      --glass: rgba(15, 23, 42, 0.7);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Animated background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-light);
+      opacity: 0.1;
+      animation: float 15s infinite ease-in-out;
+    }
+    
+    .bg-circle:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+      background: var(--accent);
+    }
+    
+    .bg-circle:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 2s;
+      background: #0ea5e9;
+    }
+    
+    .bg-circle:nth-child(3) {
+      width: 250px;
+      height: 250px;
+      top: 30%;
+      left: 70%;
+      animation-delay: 4s;
+      background: #7c3aed;
+    }
+    
+    .bg-circle:nth-child(4) {
+      width: 180px;
+      height: 180px;
+      top: 70%;
+      left: 10%;
+      animation-delay: 6s;
+      background: #8b5cf6;
+    }
+    
+    .bg-circle:nth-child(5) {
+      width: 220px;
+      height: 220px;
+      top: 20%;
+      left: 30%;
+      animation-delay: 8s;
+      background: #0ea5e9;
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+      }
+      25% {
+        transform: translateY(-20px) translateX(10px);
+      }
+      50% {
+        transform: translateY(10px) translateX(-15px);
+      }
+      75% {
+        transform: translateY(-15px) translateX(-10px);
+      }
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: var(--glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+    .header-container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+    }
+    .logo span {
+      color: var(--accent);
+      margin-left: 4px;
+    }
+    .logo i {
+      margin-right: 8px;
+      color: var(--accent);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: var(--transition);
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: var(--transition);
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    .nav-right {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .theme-toggle {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: var(--card);
+      color: var(--text);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle:hover {
+      transform: rotate(15deg);
+      box-shadow: var(--shadow);
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin: 12px 0;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: -100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    .btn:hover::after {
+      left: 100%;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+    .profile-img-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .profile-img {
+      width: 320px;
+      height: 320px;
+      border-radius: 20px;
+      object-fit: cover;
+      display: block;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .profile-img:hover {
+      transform: scale(1.03);
+    }
+    .profile-img-container::before {
+      content: '';
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 20px;
+      background: var(--gradient);
+      opacity: 0.2;
+      filter: blur(20px);
+      z-index: 1;
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Sections */
+    section {
+      margin-bottom: 60px;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-block;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gradient);
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    h4 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+    
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .skill {
+      display: block;
+      margin-bottom: 20px;
+    }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar > i::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+      );
+      z-index: 1;
+      background-size: 20px 20px;
+      animation: move 1s linear infinite;
+      border-radius: 999px;
+    }
+    @keyframes move {
+      0% { background-position: 0 0; }
+      100% { background-position: 20px 0; }
+    }
+    .soft-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: rgba(124, 58, 237, 0.1);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+    .pill:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .pill:active {
+      transform: scale(0.95);
+    }
+    
+    /* Projects */
+    .search-container {
+      position: relative;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px 14px 50px;
+      border-radius: 50px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      transform: scale(1.02);
+    }
+    .search-box i {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    .search-clear {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      padding: 5px;
+      border-radius: 50%;
+    }
+    .search-clear:hover {
+      color: var(--accent);
+      background: rgba(124, 58, 237, 0.1);
+    }
+    .search-results {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .project {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .project-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: var(--transition);
+    }
+    .project:hover .project-img {
+      transform: scale(1.05);
+    }
+    .project h3 {
+      margin-top: 16px;
+      font-size: 1.3rem;
+    }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 8px 0;
+      flex-grow: 1;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .chip {
+      background: rgba(124, 58, 237, 0.1);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .project-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    .project-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+    .project-link:hover::after {
+      width: 100%;
+    }
+    .project-link:hover {
+      color: var(--accent-dark);
+      gap: 8px;
+    }
+    
+    /* Demos */
+    .demos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .demo-card:hover {
+      transform: translateY(-5px);
+    }
+    .counter-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .counter-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 50px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .counter-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .counter-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    .counter-btn:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    .counter-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+    .counter-btn:active {
+      transform: translateY(1px);
+    }
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 1;
+      }
+      20% {
+        transform: scale(25, 25);
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(40, 40);
+      }
+    }
+    .todo-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .todo-form input {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--card);
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .todo-form input:focus {
+      transform: scale(1.02);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+    }
+    .todo-form button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .todo-form button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+    .todo-form button:active {
+      transform: translateY(1px);
+    }
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transition: var(--transition);
+    }
+    .todo-item:hover {
+      background: rgba(124, 58, 237, 0.05);
+      border-radius: 8px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .todo-item:last-child {
+      border-bottom: none;
+    }
+    .todo-text {
+      cursor: pointer;
+      flex: 1;
+      margin-left: 12px;
+      transition: var(--transition);
+    }
+    .todo-done {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .todo-delete {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      padding: 4px;
+      border-radius: 4px;
+    }
+    .todo-delete:hover {
+      color: #dc2626;
+      transform: scale(1.1);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .contact-item:hover {
+      background: rgba(124, 58, 237, 0.05);
+      transform: translateX(5px);
+    }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+    .contact-item:hover .contact-icon {
+      transform: scale(1.1);
+      background: var(--accent);
+      color: white;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    input, textarea {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      transform: translateY(-2px);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-status {
+      font-size: 0.9rem;
+      min-height: 20px;
+    }
+    .success {
+      color: #10b981;
+    }
+    .error {
+      color: #ef4444;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 60px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: var(--transition);
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+      background: rgba(124, 58, 237, 0.1);
+      transform: translateY(-2px);
+    }
+    .footer-note {
+      font-size: 0.9rem;
+      margin-top: 12px;
+      opacity: 0.7;
+    }
+    
+    /* Reveal animation */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    [data-reveal].show {
+      opacity: 1;
+      transform: none;
+    }
+    
+    /* Click effect */
+    .click-effect {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.3);
+      pointer-events: none;
+      animation: click-animation 0.6s ease-out;
+      z-index: 9999;
+    }
+    
+    @keyframes click-animation {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(3);
+        opacity: 0;
+      }
+    }
+    
+    /* Floating elements */
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+    
+    /* Pulse animation */
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(124, 58, 237, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+      }
+    }
+    
+    /* No results message */
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .profile-img {
+        width: 280px;
+        height: 280px;
+      }
+      .profile-img-container::before {
+        width: 280px;
+        height: 280px;
+      }
+      .big {
+        font-size: 2.5rem;
+      }
+      header {
+        padding: 12px 16px;
+      }
+      .header-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+      nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+      .big {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 20px;
+      }
+      .skills-grid,
+      .contact-grid,
+      .demos {
+        grid-template-columns: 1fr;
+      }
+      .projects {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 12px;
+      }
+      nav a {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React & Babel (for JSX in browser). For production you'd build with Vite or CRA. -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useRef, useReducer, useState } = React;
+
+    // ------- Edit these profile values -------
+    const PROFILE_IMG = "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop"; 
+    // Replace above with "./tanisha.jpg" if you save your photo next to index.html and want your real image.
+    const PROFILE = {
+      name: "Tanisha Bhardwaj",
+      tagline: "BCA Student • Frontend Developer",
+      email: "bhardwajtanisha283@gmail.com",
+      github: "https://github.com/",
+      netlify: "https://www.netlify.com/",
+      resume: "#",
+      location: "India"
+    };
+
+    const TECH = [
+      {label:"HTML5", level:90},{label:"CSS3", level:86},{label:"JavaScript", level:85},
+      {label:"React", level:78},{label:"Tailwind/Vite", level:74},{label:"Git", level:70}
+    ];
+    const SOFT = ["Communication","Problem Solving","Teamwork","Time Management","Curiosity"];
+
+    const PROJECTS = [
+      {title:"React Playground", desc:"Practice app showing counters, reducers, forms and hooks.", tech:["React","Hooks","Reducer"], live:"#", code:"#"},
+      {title:"Portfolio Website", desc:"This portfolio demonstrating features & responsiveness.", tech:["React","CSS"], live:"#", code:"#"},
+      {title:"E‑Commerce Demo", desc:"Product list, search & cart logic using reducer.", tech:["React","useReducer"], live:"#", code:"#"}
+    ];
+
+    // simple reducer for todo demo
+    function todoReducer(state, action){
+      if(action.type==="add") return [...state, {id:Date.now(), text: action.text, done:false}];
+      if(action.type==="toggle") return state.map(t => t.id===action.id? {...t, done:!t.done}:t);
+      if(action.type==="delete") return state.filter(t => t.id!==action.id);
+      return state;
+    }
+
+    function App(){
+      // theme
+      const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
+      useEffect(()=>{ 
+        document.documentElement.classList.toggle("dark", theme==="dark"); 
+        localStorage.setItem("theme", theme); 
+      }, [theme]);
+
+      // hero small states
+      const [query, setQuery] = useState("");
+      const projects = useMemo(()=> {
+        if (!query.trim()) return PROJECTS;
+        return PROJECTS.filter(p => 
+          (p.title + p.desc + p.tech.join(" ")).toLowerCase().includes(query.toLowerCase())
+        );
+      }, [query]);
+
+      // contact form
+      const [name, setName] = useState("Tanisha");
+      const [email, setEmail] = useState(PROFILE.email);
+      const [message, setMessage] = useState("");
+      const [status, setStatus] = useState("");
+
+      function submitContact(e){
+        e.preventDefault();
+        if(!name.trim()){ setStatus("Name required"); return; }
+        if(!/\S+@\S+\.\S+/.test(email)){ setStatus("Invalid email"); return; }
+        if(!message.trim()){ setStatus("Message required"); return; }
+        setStatus("Thanks — message saved locally!");
+        setName("Tanisha"); setEmail(PROFILE.email); setMessage("");
+      }
+
+      // small demos
+      const [count, setCount] = useState(0);
+      const [todos, dispatch] = useReducer(todoReducer, []);
+      const todoRef = useRef();
+
+      // Clear search function
+      const clearSearch = () => {
+        setQuery("");
+      };
+
+      // Click effect
+      const createClickEffect = (e) => {
+        const effect = document.createElement('div');
+        effect.className = 'click-effect';
+        effect.style.left = `${e.clientX - 10}px`;
+        effect.style.top = `${e.clientY - 10}px`;
+        document.body.appendChild(effect);
+        
+        setTimeout(() => {
+          effect.remove();
+        }, 600);
+      }
+
+      useEffect(() => {
+        const handleDocumentClick = (e) => {
+          createClickEffect(e);
+        };
+        
+        document.addEventListener('click', handleDocumentClick);
+        
+        return () => {
+          document.removeEventListener('click', handleDocumentClick);
+        };
+      }, []);
+
+      function revealOnScroll(){
+        const els = document.querySelectorAll("[data-reveal]");
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(ent => { 
+            if(ent.isIntersecting) {
+              ent.target.classList.add("show"); 
+            }
+          });
+        }, {threshold:0.1});
+        els.forEach(el => io.observe(el));
+      }
+      
+      useEffect(()=>{ 
+        revealOnScroll(); 
+      }, []);
+
+      return (
+        <div>
+          {/* Animated Background */}
+          <div className="bg-animation">
+            <div className="bg-circle"></div>
+            <div className="bg-circle"></div>
+            <div className="bg-circle"></div>
+            <div className="bg-circle"></div>
+            <div className="bg-circle"></div>
+          </div>
+          
+          <header>
+            <div className="header-container">
+              <div className="logo">
+                <i className="fas fa-code"></i>
+                {PROFILE.name.split(' ')[0]}<span>Dev</span>
+              </div>
+              <nav className="nav-right">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <button className="theme-toggle" onClick={()=>setTheme(t=>t==="light"?"dark":"light")} title="Toggle theme">
+                  {theme==="light" ? <i className="fas fa-moon"></i> : <i className="fas fa-sun"></i>}
+                </button>
+              </nav>
+            </div>
+          </header>
+
+          <main className="container">
+            {/* HERO */}
+            <section className="hero">
+              <div data-reveal className="card">
+                <div className="badge floating">
+                  <i className="fas fa-hand-wave"></i> Hello — I'm
+                </div>
+                <div className="big">{PROFILE.name}</div>
+                <div className="muted">{PROFILE.tagline}</div>
+                <p>I am a BCA student and a frontend developer passionate about creating beautiful, functional interfaces with React and modern web technologies. I enjoy building projects that solve real problems and continuously improving my skills.</p>
+                <div style={{display: "flex", gap: "12px", marginTop: "24px", flexWrap: "wrap"}}>
+                  <a className="btn pulse" href={PROFILE.github}>
+                    <i className="fab fa-github"></i> GitHub
+                  </a>
+                  <a className="btn" href={PROFILE.netlify} style={{background: "#06b6d4"}}>
+                    <i className="fas fa-globe"></i> Netlify
+                  </a>
+                  <a className="btn btn-outline" href="#projects">
+                    <i className="fas fa-arrow-down"></i> View Projects
+                  </a>
+                </div>
+              </div>
+
+              <div data-reveal className="profile-img-container">
+                <img src={PROFILE_IMG} alt={PROFILE.name} className="profile-img floating" />
+              </div>
+            </section>
+
+            {/* ABOUT */}
+            <section id="about">
+              <h2 data-reveal>About Me</h2>
+              <div data-reveal className="card">
+                <p className="muted">I'm Tanisha — a BCA student with a passion for frontend development. I enjoy creating responsive, user-friendly interfaces using modern technologies like React, JavaScript, and CSS. I believe in continuous learning and regularly challenge myself with new projects to expand my skills.</p>
+                <div style={{marginTop: "24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px"}}>
+                  <div className="contact-item">
+                    <div className="contact-icon">
+                      <i className="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                      <div style={{fontWeight: "600"}}>Email</div>
+                      <a href={"mailto:"+PROFILE.email}>{PROFILE.email}</a>
+                    </div>
+                  </div>
+                  <div className="contact-item">
+                    <div className="contact-icon">
+                      <i className="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                      <div style={{fontWeight: "600"}}>Location</div>
+                      <div>{PROFILE.location}</div>
+                    </div>
+                  </div>
+                  <div className="contact-item">
+                    <div className="contact-icon">
+                      <i className="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                      <div style={{fontWeight: "600"}}>Education</div>
+                      <div>BCA Student</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* SKILLS */}
+            <section id="skills">
+              <h2 data-reveal>Skills</h2>
+              <div className="skills-grid">
+                <div data-reveal className="card">
+                  <h3><i className="fas fa-code" style={{marginRight: "10px", color: "var(--accent)"}}></i>Technical Skills</h3>
+                  {TECH.map(t => (
+                    <div key={t.label} className="skill">
+                      <div className="skill-header">
+                        <div>{t.label}</div>
+                        <div>{t.level}%</div>
+                      </div>
+                      <div className="bar">
+                        <i style={{width: t.level + "%"}} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div data-reveal className="card">
+                  <h3><i className="fas fa-users" style={{marginRight: "10px", color: "var(--accent)"}}></i>Soft Skills</h3>
+                  <div className="soft-skills">
+                    {SOFT.map(s => <div key={s} className="pill">{s}</div>)}
+                  </div>
+                  
+                  <h3 style={{marginTop: "28px"}}><i className="fas fa-tools" style={{marginRight: "10px", color: "var(--accent)"}}></i>Tools</h3>
+                  <div className="soft-skills">
+                    <div className="pill">VS Code</div>
+                    <div className="pill">Git</div>
+                    <div className="pill">Figma</div>
+                    <div className="pill">Chrome DevTools</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* PROJECTS */}
+            <section id="projects">
+              <h2 data-reveal>Projects</h2>
+              <div data-reveal className="search-container">
+                <div className="search-box">
+                  <i className="fas fa-search"></i>
+                  <input 
+                    placeholder="Search projects by name, description or technology..." 
+                    value={query} 
+                    onChange={(e)=>setQuery(e.target.value)} 
+                  />
+                  {query && (
+                    <button className="search-clear" onClick={clearSearch}>
+                      <i className="fas fa-times"></i>
+                    </button>
+                  )}
+                </div>
+                <div className="search-results">
+                  {query ? `Found ${projects.length} project(s) matching "${query}"` : `Showing all ${projects.length} projects`}
+                </div>
+              </div>
+
+              <div className="projects">
+                {projects.length > 0 ? (
+                  projects.map((p,i)=>(
+                    <article className="project card" key={i} data-reveal>
+                      <img src={"https://picsum.photos/seed/"+i+"/800/400"} alt={p.title} className="project-img" />
+                      <h3>{p.title}</h3>
+                      <p className="project-desc">{p.desc}</p>
+                      <div className="chips">
+                        {p.tech.map(t=> <span className="chip" key={t}>{t}</span>)}
+                      </div>
+                      <div className="project-actions">
+                        <a className="project-link" href={p.live}>
+                          <i className="fas fa-external-link-alt"></i> Live Demo
+                        </a>
+                        <a className="project-link" href={p.code}>
+                          <i className="fab fa-github"></i> Code
+                        </a>
+                      </div>
+                    </article>
+                  ))
+                ) : (
+                  <div className="no-results card" data-reveal>
+                    <i className="fas fa-search" style={{fontSize: "3rem", marginBottom: "1rem", color: "var(--muted)"}}></i>
+                    <h3>No projects found</h3>
+                    <p>Try a different search term or <a href="#" onClick={clearSearch} style={{color: "var(--accent)"}}>clear your search</a></p>
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* Small demos */}
+            <section>
+              <h2 data-reveal>Interactive Demos</h2>
+              <div className="demos">
+                <div data-reveal className="card demo-card">
+                  <h3><i className="fas fa-plus-minus" style={{marginRight: "10px", color: "var(--accent)"}}></i>Counter</h3>
+                  <p className="muted">Simple counter demonstrating React state management</p>
+                  <div className="counter-controls">
+                    <button className="counter-btn" onClick={()=>setCount(c=>c-1)}>-</button>
+                    <div className="counter-value">{count}</div>
+                    <button className="counter-btn" onClick={()=>setCount(c=>c+1)}>+</button>
+                    <button className="counter-btn" onClick={()=>setCount(0)}>Reset</button>
+                  </div>
+                </div>
+
+                <div data-reveal className="card demo-card">
+                  <h3><i className="fas fa-tasks" style={{marginRight: "10px", color: "var(--accent)"}}></i>To-Do List</h3>
+                  <p className="muted">Task manager using React's useReducer hook</p>
+                  <div className="todo-form">
+                    <input placeholder="New task" ref={todoRef} />
+                    <button onClick={()=>{
+                      const v = todoRef.current.value.trim();
+                      if(v){ dispatch({type:"add", text:v}); todoRef.current.value=""; }
+                    }}>Add</button>
+                  </div>
+                  <div style={{marginTop: "16px"}}>
+                    {todos.map(t => (
+                      <div className="todo-item" key={t.id}>
+                        <input 
+                          type="checkbox" 
+                          checked={t.done} 
+                          onChange={()=>dispatch({type:"toggle", id:t.id})} 
+                        />
+                        <div 
+                          className={`todo-text ${t.done ? 'todo-done' : ''}`}
+                          onClick={()=>dispatch({type:"toggle", id:t.id})}
+                        >
+                          {t.text}
+                        </div>
+                        <button 
+                          className="todo-delete"
+                          onClick={()=>dispatch({type:"delete", id:t.id})}
+                        >
+                          <i className="fas fa-times"></i>
+                        </button>
+                      </div>
+                    ))}
+                    {todos.length === 0 && (
+                      <p style={{textAlign: "center", color: "var(--muted)", marginTop: "16px"}}>
+                        No tasks yet. Add one above!
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* CONTACT */}
+            <section id="contact">
+              <h2 data-reveal>Contact Me</h2>
+              <div className="contact-grid">
+                <div data-reveal className="card">
+                  <h3>Get in touch</h3>
+                  <div className="contact-info">
+                    <div className="contact-item">
+                      <div className="contact-icon">
+                        <i className="fas fa-envelope"></i>
+                      </div>
+                      <div>
+                        <div style={{fontWeight: "600"}}>Email</div>
+                        <a href={"mailto:"+PROFILE.email}>{PROFILE.email}</a>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <div className="contact-icon">
+                        <i className="fab fa-github"></i>
+                      </div>
+                      <div>
+                        <div style={{fontWeight: "600"}}>GitHub</div>
+                        <a href={PROFILE.github}>github.com</a>
+                      </div>
+                    </div>
+                    <div className="contact-item">
+                      <div className="contact-icon">
+                        <i className="fas fa-globe"></i>
+                      </div>
+                      <div>
+                        <div style={{fontWeight: "600"}}>Netlify</div>
+                        <a href={PROFILE.netlify}>netlify.com</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{marginTop: "24px"}}>
+                    <a className="btn" href={PROFILE.resume}>
+                      <i className="fas fa-download"></i> Download Resume
+                    </a>
+                  </div>
+                </div>
+
+                <form onSubmit={submitContact} data-reveal className="card">
+                  <h3>Send a message</h3>
+                  <div className="form-group">
+                    <label>Name</label>
+                    <input 
+                      value={name} 
+                      onChange={e=>setName(e.target.value)} 
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Email</label>
+                    <input 
+                      type="email"
+                      value={email} 
+                      onChange={e=>setEmail(e.target.value)} 
+                      placeholder="Your email address"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Message</label>
+                    <textarea 
+                      value={message} 
+                      onChange={e=>setMessage(e.target.value)} 
+                      placeholder="Your message..."
+                    />
+                  </div>
+                  <button className="btn" type="submit">
+                    <i className="fas fa-paper-plane"></i> Send Message
+                  </button>
+                  <div className={`form-status ${status.includes("Thanks") ? "success" : "error"}`}>
+                    {status}
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <footer>
+              <div className="footer-links">
+                <a href={PROFILE.github}><i className="fab fa-github"></i> GitHub</a>
+                <a href={PROFILE.netlify}><i className="fas fa-globe"></i> Netlify</a>
+                <a href={"mailto:" + PROFILE.email}><i className="fas fa-envelope"></i> Email</a>
+              </div>
+              <div>© {new Date().getFullYear()} {PROFILE.name} • Built with ❤️ using React</div>
+              <div className="footer-note">Tip: replace the PROFILE_IMG with your local file (e.g., "./tanisha.jpg") for your real photo.</div>
+            </footer>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+  </script>
+</body>
+</html>
