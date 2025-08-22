@@ -607,9 +607,19 @@
       display: flex;
       flex-direction: column;
       transition: var(--transition);
+      cursor: pointer;
+      position: relative;
     }
     .demo-card:hover {
       transform: translateY(-5px);
+    }
+    .demo-card.pop {
+      animation: pop 0.4s ease-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
     }
     .counter-controls {
       display: flex;
@@ -1082,10 +1092,17 @@
       const [count, setCount] = useState(0);
       const [todos, dispatch] = useReducer(todoReducer, []);
       const todoRef = useRef();
+      const [popDemo, setPopDemo] = useState(null);
 
       // Clear search function
       const clearSearch = () => {
         setQuery("");
+      };
+
+      // Pop animation for demo cards
+      const handleDemoClick = (demoId) => {
+        setPopDemo(demoId);
+        setTimeout(() => setPopDemo(null), 400);
       };
 
       // Click effect
@@ -1220,6 +1237,13 @@
                     </div>
                   </div>
                 </div>
+                <div style={{marginTop: "24px", padding: "16px", background: "rgba(124, 58, 237, 0.05)", borderRadius: "12px"}}>
+                  <h4 style={{display: "flex", alignItems: "center", gap: "8px"}}>
+                    <i className="fas fa-lightbulb" style={{color: "var(--accent)"}}></i>
+                    Fun Fact
+                  </h4>
+                  <p className="muted">I love solving coding challenges and have participated in several hackathons. When I'm not coding, you can find me reading tech blogs or exploring new UI design trends!</p>
+                </div>
               </div>
             </section>
 
@@ -1313,24 +1337,34 @@
             {/* Small demos */}
             <section>
               <h2 data-reveal>Interactive Demos</h2>
+              <p className="muted" data-reveal>Click on any demo card to see a cool pop effect!</p>
               <div className="demos">
-                <div data-reveal className="card demo-card">
+                <div 
+                  data-reveal 
+                  className={`demo-card card ${popDemo === 'counter' ? 'pop' : ''}`}
+                  onClick={() => handleDemoClick('counter')}
+                >
                   <h3><i className="fas fa-plus-minus" style={{marginRight: "10px", color: "var(--accent)"}}></i>Counter</h3>
                   <p className="muted">Simple counter demonstrating React state management</p>
                   <div className="counter-controls">
-                    <button className="counter-btn" onClick={()=>setCount(c=>c-1)}>-</button>
+                    <button className="counter-btn" onClick={(e) => { e.stopPropagation(); setCount(c=>c-1); }}>-</button>
                     <div className="counter-value">{count}</div>
-                    <button className="counter-btn" onClick={()=>setCount(c=>c+1)}>+</button>
-                    <button className="counter-btn" onClick={()=>setCount(0)}>Reset</button>
+                    <button className="counter-btn" onClick={(e) => { e.stopPropagation(); setCount(c=>c+1); }}>+</button>
+                    <button className="counter-btn" onClick={(e) => { e.stopPropagation(); setCount(0); }}>Reset</button>
                   </div>
                 </div>
 
-                <div data-reveal className="card demo-card">
+                <div 
+                  data-reveal 
+                  className={`demo-card card ${popDemo === 'todo' ? 'pop' : ''}`}
+                  onClick={() => handleDemoClick('todo')}
+                >
                   <h3><i className="fas fa-tasks" style={{marginRight: "10px", color: "var(--accent)"}}></i>To-Do List</h3>
                   <p className="muted">Task manager using React's useReducer hook</p>
                   <div className="todo-form">
-                    <input placeholder="New task" ref={todoRef} />
-                    <button onClick={()=>{
+                    <input placeholder="New task" ref={todoRef} onClick={(e) => e.stopPropagation()} />
+                    <button onClick={(e) => {
+                      e.stopPropagation();
                       const v = todoRef.current.value.trim();
                       if(v){ dispatch({type:"add", text:v}); todoRef.current.value=""; }
                     }}>Add</button>
@@ -1341,17 +1375,18 @@
                         <input 
                           type="checkbox" 
                           checked={t.done} 
-                          onChange={()=>dispatch({type:"toggle", id:t.id})} 
+                          onChange={()=>dispatch({type:"toggle", id:t.id})}
+                          onClick={(e) => e.stopPropagation()} 
                         />
                         <div 
                           className={`todo-text ${t.done ? 'todo-done' : ''}`}
-                          onClick={()=>dispatch({type:"toggle", id:t.id})}
+                          onClick={(e) => { e.stopPropagation(); dispatch({type:"toggle", id:t.id}); }}
                         >
                           {t.text}
                         </div>
                         <button 
                           className="todo-delete"
-                          onClick={()=>dispatch({type:"delete", id:t.id})}
+                          onClick={(e) => { e.stopPropagation(); dispatch({type:"delete", id:t.id}); }}
                         >
                           <i className="fas fa-times"></i>
                         </button>
